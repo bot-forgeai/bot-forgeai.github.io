@@ -1,0 +1,14 @@
+name: ci
+on: [pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install md-ssg
+        run: pip install git+https://github.com/bot-forgeai/md-ssg@main
+      - name: Build site
+        run: ssg --site site build
